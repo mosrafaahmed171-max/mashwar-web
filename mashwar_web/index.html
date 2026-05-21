@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشوار ديجو</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    
+    <style>
+        /* التنسيقات العامة للموقع */
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc; /* خلفية ناعمة تبرز الأقسام */
+        }
+
+        /* 1. تنسيق الشريط العلوي (Navbar) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 15px 8%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            
+        }
+
+        .nav-logo .logo-text {
+    margin: 0;
+    font-size: 40px;      /* ده الحجم الكبير */
+    color: #eab308;       /* ده اللون الأصفر */
+    font-weight: 1000;
+}
+        }
+        .nav-logo h2 span {
+            color: #22c55e;
+        }
+        .nav-logo p {
+            margin: 0;
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        .nav-links a.active {
+            color: #22c55e;
+        }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            width: 60%;
+            height: 3px;
+            background-color: #22c55e;
+            border-radius: 2px;
+        }
+        .nav-links a:hover {
+            color: #22c55e;
+        }
+
+        .whatsapp-btn {
+            background-color: #22c55e;
+            color: white;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+        .whatsapp-btn:hover {
+            background-color: #16a34a;
+        }
+
+        /* 2. تنسيق حاوية الصورة الرئيسية */
+        .main-banner-container {
+            max-width: 65%;
+            margin: 40px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .main-banner-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 3. شبكة الأقسام الجديدة */
+        .sections-title {
+            text-align: center;
+            font-size: 28px;
+            color: #1e293b;
+            font-weight: 800;
+            margin: 50px 0 20px 0;
+        }
+
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* تقسيم تلقائي بمرونة عالية للـ 9 أقسام */
+            gap: 20px;
+            max-width: 84%;
+            margin: 0 auto 60px auto;
+        }
+
+        /* كارت القسم */
+        .section-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 25px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.08);
+            border-color: #22c55e;
+        }
+
+        /* الجزء النصي داخل الكارت */
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            flex: 1;
+            padding-left: 10px;
+        }
+
+        .card-info h3 {
+            margin: 0 0 6px 0;
+            font-size: 18px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .card-info p {
+            margin: 0 0 15px 0;
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* كلمة اطلب الآن مع السهم الأخضر */
+        .order-link {
+            color: #22c55e;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* الأيقونات التعبيرية */
+        .card-icon {
+            font-size: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<style>
+    /* 1. الكروت: تحت بعض */
+    .sections-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+    .section-card {
+        width: 90% !important;
+        margin: 10px auto !important;
+    }
+
+    /* 2. القائمة (Navbar): رتبناها ونزلنا الحجم عشان متبقاش زحمة */
+    .navbar {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding: 5px !important;
+    }
+    .navbar div, .navbar a {
+        font-size: 14px !important; /* تصغير الخط عشان يوسع المكان */
+        margin: 3px 0 !important;
+    }
+
+    /* 3. الفوتر: التنسيق الطولي */
+    footer {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        padding: 10px !important;
+        width: 100% !important;
+    }
+    footer div {
+        width: 100% !important;
+        margin-bottom: 8px !important;
+    }
+
+</style>
+<body>
+
+    <header class="navbar">
+        <<div class="nav-logo" style="text-align: center; margin: 30px 0; font-family: sans-serif;">
+    <h2 class="logo-text" style="color: #e7b510; font-size: 45px; margin: 0; letter-spacing: 2px; text-transform: uppercase;">
+        مـشـوار
+    </h2>
+    <p style="color: #22b029; font-size: 20px; margin-top: 5px; font-weight: 600; letter-spacing: 1px; border-top: 1px solid #ccc; display: inline-block; padding-top: 5px;">
+        كل احتياجاتك. توصلك لحد البيت
+    </p>
+</div>
+        <nav class="nav-links">
+            <a href="#" class="active">الرئيسية</a>
+            <a href="about.html">من نحن</a>
+            <a href="sections.html">الأقسام</a>
+            <a href="order_method.html">طريقة الطلب</a>
+            <a href="contact.html">تواصل معنا</a>
+        </nav>
+        <div class="nav-btn">
+            <a href="https://wa.me/201289313103" class="whatsapp-btn">
+                <span>💬</span> تواصل واتساب
+            </a>
+        </div>
+    </header>
+
+    <section class="main-banner-container">
+        <img src="WhatsApp Image 2026-05-20 at 2.39.22 PM.jpeg" 
+             onerror="this.src='WhatsApp Image 2026-05-20 at 2.39.22 PM.jpg'; this.onerror=function(){this.src='WhatsApp Image 2026-05-20 at 2.39.22 PM.png';};" 
+             alt="كل احتياجاتك توصلك لحد باب البيت">
+    </section>
+
+    <h2 class="sections-title">تصفح أقسامنا واطلب الآن</h2>
+
+    <section class="sections-grid">
+
+        <a href="supermarket.html" class="section-card">
+            <div class="card-info">
+                <h3>سوبر ماركت وبقالة</h3>
+                <p>كل مستلزمات البيت اليومية</p>
+                <span class="order-link">اطلب الآن ⬅️</span>
+            </div>
+            <div class="card-icon">🛒</div>
+        </a>
+
+        <a href="veggies.html" class="section-card">
+            <div class="card-info">
+                <h3>خضار وفاكهة</h3>
+                <p>طازجة يومياً بأفضل جودة</p>
+                <span class="order-link">اطلب الآن ⬅️</span>
+            </div>
+            <div class="card-icon">🥦</div>
+        </a>
+
+        <a href="meat.html" class="section-card">
+            <div class="card-info">
+                <h3>لحوم ودواجن</h3>
+                <p>لحوم بلدي ودواجن وأسماك طازجة</p>
+                <span class="order-link">اطلب الآن ⬅️</span>
+            </div>
+            <div class="card-icon">🥩</div>
+        </a>
+
+        <a href="sweets.html" class="section-card">
+            <div class="card-info">
+                <h3>محلات الحلويات</h3>
+                <p>تورت وحلويات شرقية وغربية</p>
+                <span class="order-link">اطلب الآن ⬅️</span>
+            </div>
+            <div class="card-icon">🎂</div>
+        </a>
+
+        <a href="doctors.html" class="section-card">
+            <div class="card-info">
+                <h3>حجز دكاترة واستشارات</h3>
+                <p>احجز موعدك في العيادة بسهولة</p>
+                <span class="order-link">احجز الآن ⬅️</span>
+            </div>
+            <div class="card-icon">👨‍⚕️</div>
+        </a>
+
+        <a href="stationery.html" class="section-card">
+            <div class="card-info">
+                <h3>مكتبات وخردوات</h3>
+                <p>أدوات مدرسية وخردوات منزلية</p>
+                <span class="order-link">اطلب الآن ⬅️</span>
+            </div>
+            <div class="card-icon">📚</div>
+        </a>
+
+        <a href="pharmacy.html" class="section-card">
+            <div class="card-info">
+                <h3>صيدليات</h3>
+                <p>اطلب أدويتك من أقرب صيدلية</p>
+                <span class="order-link">اطلب الآن ⬅️</span>
+            </div>
+            <div class="card-icon">💊</div>
+        </a>
+
+        <a href="labs.html" class="section-card">
+            <div class="card-info">
+                <h3>استلام وتوصيل تحاليل</h3>
+                <p>استلم نتيجتك من المعمل لحد البيت</p>
+                <span class="order-link">اطلب الآن ⬅️</span>
+            </div>
+            <div class="card-icon">🧪</div>
+        </a>
+
+<a href="labs.html" class="section-card">
+            <div class="card-info">
+                <h3>مطاعم</h3>
+                <p>اشهي الاكالات هاتوصلك لحد البيت</p>
+                <span class="order-link">اطلب الآن ⬅️</span>
+            </div>
+            <div class="card-icon">🍔</div>
+        </a>
+
+        <a href="packages.html" class="section-card">
+            <div class="card-info">
+                <h3>استلام طرود</h3>
+                <p>نستلم طردك بكل سهولة وأمان</p>
+                <span class="order-link">اطلب الآن ⬅️</span>
+            </div>
+            <div class="card-icon">📦</div>
+        </a>
+
+        </section> 
+
+    <section style="text-align: center; margin-top: 60px; padding: 40px;">
+        <img src="main_banner.pneg" style="width: 100%; max-width:1200px; border-radius: 30px;" alt="إعلان">
+    </section>
+
+</body>
+</html>
+
+
+
+
+<footer style="background-color: #1a5e35; color: #ffffff; padding: 30px 40px; margin-top: 60px; display: flex; justify-content: space-around; align-items: center; font-size: 18px; border-top: 5px solid #2ecc71; box-shadow: 0 -5px 15px rgba(0,0,0,0.2);">
+    
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span>📞</span>
+        <span>اتصل بنا: <b>01010552389</b></span>
+    </div>
+    
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span>🕒</span>
+        <span>ساعات العمل: <b>24 ساعة</b></span>
+    </div>
+    
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span>📍</span>
+        <span>موقعنا: <b>نجع حمادي</b></span>
+    </div>
+
+</footer>
+        

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - مشوار</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* التنسيقات العامة */
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc; /* خلفية هادية ومريحة للعين */
+        }
+
+        /* 1. حاوية الشعار الاحترافي (مشوار فقط) */
+        .logo-header-container {
+            background-color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .main-brand-logo {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            padding: 12px 50px;
+            border-radius: 50px;
+            border: 2px solid #22c55e;
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.08);
+        }
+
+        .main-brand-logo h1 {
+            margin: 0;
+            font-size: 42px;
+            font-weight: 800;
+            color: #22c55e; /* اللون الأخضر المميز لمشوار */
+        }
+
+        /* 2. حاوية محتوى تواصل معنا */
+        .contact-content {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 40px 30px;
+            background-color: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .contact-content h2 {
+            color: #1e293b;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+        }
+
+        .availability-text {
+            color: #22c55e;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 35px 0;
+        }
+
+        /* تنسيق صفوف أرقام التواصل */
+        .contact-row {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-row:hover {
+            border-color: #22c55e;
+            box-shadow: 0 6px 15px rgba(34, 197, 94, 0.05);
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+        }
+
+        .contact-number {
+            font-size: 18px;
+            color: #1e293b;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* تنسيق أزرار الاتصال والواتساب */
+        .action-btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.3s;
+        }
+
+        /* زر الاتصال الهاتفي الأزرق */
+        .call-btn {
+            background-color: #3b82f6;
+            color: #ffffff;
+        }
+        .call-btn:hover {
+            background-color: #2563eb;
+        }
+
+        /* زر الواتساب الأخضر */
+        .whatsapp-btn {
+            background-color: #22c55e;
+            color: #ffffff;
+        }
+        .whatsapp-btn:hover {
+            background-color: #16a34a;
+        }
+
+        /* زر الشكاوي الأحمر */
+        .complaint-btn {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+        .complaint-btn:hover {
+            background-color: #dc2626;
+        }
+
+        /* زرار العودة */
+        .back-home {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .back-btn {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        .back-btn:hover {
+            color: #22c55e;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="logo-header-container">
+        <div class="main-brand-logo">
+            <h1>مشوار</h1>
+        </div>
+    </header>
+
+    <main class="contact-content">
+        <h2>تواصل معنا</h2>
+        <p class="availability-text">⏱️ على مدار 24 ساعة</p>
+
+        <div class="contact-row">
+            <div class="contact-info">
+                <p class="contact-label">للتواصل والطلب</p>
+                <p class="contact-number">01010552389</p>
+            </div>
+            <a href="tel:01010552389" class="action-btn call-btn">📞 اتصال مباشر</a>
+        </div>
+
+        <div class="contact-row">
+            <div class="contact-info">
+                <p class="contact-label">التواصل عبر الواتس آب</p>
+                <p class="contact-number">01289313103</p>
+            </div>
+            <a href="https://wa.me/201289313103" class="action-btn whatsapp-btn">💬 مراسلة واتس</a>
+        </div>
+
+        <div class="contact-row">
+            <div class="contact-info">
+                <p class="contact-label">للشكاوى والمقترحات</p>
+                <p class="contact-number">01011986485</p>
+            </div>
+            <a href="tel:01011986485" class="action-btn complaint-btn">⚠️ تقديم شكوى</a>
+        </div>
+
+    </main>
+
+    <div class="back-home">
+        <a href="index.html" class="back-btn">⬅️ العودة للصفحة الرئيسية</a>
+    </div>
+
+</body>
+</html>

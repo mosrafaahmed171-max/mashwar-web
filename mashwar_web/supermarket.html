@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سوبر ماركت مشوار ديجو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; padding: 20px; text-align: center; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .promo { width: 100%; border-radius: 15px; margin-bottom: 20px; }
+        
+        .form-group { text-align: right; margin-bottom: 20px; }
+        label { font-weight: bold; color: #334155; margin-bottom: 8px; display: block; }
+        input, textarea { width: 100%; padding: 14px; border: 1px solid #cbd5e1; border-radius: 12px; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        
+        .whatsapp-btn { background-color: #22c55e; color: white; width: 100%; padding: 16px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 17px; transition: 0.3s; }
+        .whatsapp-btn:hover { background-color: #16a34a; }
+        .back-link { display: block; margin-top: 20px; color: #64748b; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="supermarket.jpg.jfif" class="promo" alt="سوبر ماركت">
+    
+    <h2>سوبر ماركت مشوار ديجو 🛒</h2>
+
+    <div class="form-group">
+        <label>اسم العميل:</label>
+        <input type="text" id="name" placeholder="أدخل اسمك الكريم">
+    </div>
+    <div class="form-group">
+        <label>رقم التليفون:</label>
+        <input type="tel" id="phone" placeholder="01xxxxxxxxx">
+    </div>
+    <div class="form-group">
+        <label>العنوان بالتفصيل:</label>
+        <input type="text" id="address" placeholder="اسم الشارع، رقم البرج، الدور...">
+    </div>
+
+    <div class="form-group">
+        <label>اسم المحل (اختياري):</label>
+        <input type="text" id="store" placeholder="حابب أشتري من محل معين؟">
+    </div>
+    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+        <input type="checkbox" id="nearest-store" style="width: 20px; height: 20px;">
+        <label for="nearest-store" style="margin: 0; cursor: pointer;">أو اختر أنت أقرب محل لي من العنوان 📍</label>
+    </div>
+
+    <div class="form-group">
+        <label>الطلبات:</label>
+        <textarea id="order" placeholder="اكتب طلباتك هنا..."></textarea>
+    </div>
+
+    <button class="whatsapp-btn" onclick="sendOrder()">أرسل الطلب للواتساب 💬</button>
+    <a href="index.html" class="back-link">⬅️ العودة للرئيسية</a>
+</div>
+
+<script>
+    function sendOrder() {
+        let name = document.getElementById('name').value;
+        let phone = document.getElementById('phone').value;
+        let address = document.getElementById('address').value;
+        let store = document.getElementById('store').value || "غير محدد";
+        let nearest = document.getElementById('nearest-store').checked ? "✅ نعم (اختر أنت أقرب محل)" : "❌ لا";
+        let order = document.getElementById('order').value;
+        
+        if(!name || !phone || !order) {
+            alert("من فضلك املأ البيانات المطلوبة أولاً!");
+            return;
+        }
+
+        let msg = `*طلب جديد من السوبر ماركت* %0A%0A` +
+                  `👤 الاسم: ${name} %0A` +
+                  `📞 الهاتف: ${phone} %0A` +
+                  `🏠 العنوان: ${address} %0A` +
+                  `🏪 المحل المفضل: ${store} %0A` +
+                  `📍 اختيار أقرب مكان: ${nearest} %0A%0A` +
+                  `🛒 الطلبات: %0A ${order}`;
+
+        window.open('https://wa.me/201289313103?text=' + msg, '_blank');
+    }
+</script>
+
+</body>
+</html>

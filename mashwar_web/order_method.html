@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طريقة الطلب - مشوار ديجو</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* التنسيقات العامة للشبكة */
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc; /* خلفية رمادي فاتح مريحة للعين */
+        }
+
+        /* عنوان الصفحة الرئيسي */
+        .page-header {
+            text-align: center;
+            padding: 50px 20px 30px 20px;
+        }
+        .page-header h1 {
+            color: #1e293b;
+            font-size: 36px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+        }
+        .page-header p {
+            color: #22c55e;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* حاوية خطوات الطلب */
+        .steps-container {
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* الخط العمودي */
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            right: 40px;
+            top: 20px;
+            width: 4px;
+            height: calc(100% - 60px);
+            background-color: #e2e8f0;
+            z-index: 1;
+        }
+
+        /* كارت الخطوة الواحدة */
+        .step-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            position: relative;
+            margin-right: 60px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .step-card:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.08);
+            border-color: #22c55e;
+        }
+
+        /* الدائرة اللي فيها الرقم */
+        .step-number {
+            position: absolute;
+            right: -62px;
+            top: 22px;
+            width: 40px;
+            height: 40px;
+            background-color: #ffffff;
+            border: 3px solid #e2e8f0;
+            color: #64748b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover .step-number {
+            background-color: #22c55e;
+            border-color: #22c55e;
+            color: white;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 10px 0;
+            font-size: 20px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .step-desc {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .step-card.final-step {
+            background: linear-gradient(90deg, #ffffff 0%, #f0fdf4 100%);
+        }
+
+        /* 🟢 تنسيق بانر الإعلان الاحترافي المضاف حديثاً */
+        .promo-banner {
+            max-width: 660px;
+            margin: 0 auto 50px auto;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* حركة اللمعان الخلفية للإعلان */
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+        }
+
+        .promo-banner h2 {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .promo-banner h2 span {
+            color: #fef08a; /* تلوين كلمة وراحتك باللون الأصفر الذهبي عشان تنور */
+        }
+
+        /* زرار العودة */
+        .back-home {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .back-btn {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        .back-btn:hover {
+            color: #22c55e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-header">
+        <h1>خطوات الطلب من مشوار</h1>
+        <p>اطلب كل اللي تحتاجه في خطوات بسيطة وسريعة</p>
+    </div>
+
+    <section class="steps-container">
+
+        <div class="step-card">
+            <div class="step-number">١</div>
+            <h3 class="step-title">🔍 1. اختر القسم</h3>
+            <p class="step-desc">اختر الخدمة اللي تحتاجها من الأقسام المتاحة في الموقع.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">٢</div>
+            <h3 class="step-title">✍️ 2. اكتب طلبك</h3>
+            <p class="step-desc">اكتب تفاصيل طلبك بالكامل (أي حاجة تحب تطلبها وتوصلك).</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">٣</div>
+            <h3 class="step-title">📍 3. أضف بياناتك</h3>
+            <p class="step-desc">اكتب الاسم، رقم الهاتف، والعنوان بدقة في البيانات داخل كل قسم.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">٤</div>
+            <h3 class="step-title">📲 4. أرسل الطلب</h3>
+            <p class="step-desc">اضغط إرسال وسيتم تحويل طلبك وتفاصيلك مباشرة عبر محادثة واتساب.</p>
+        </div>
+
+        <div class="step-card final-step">
+            <div class="step-number">٥</div>
+            <h3 class="step-title">🚚 5. تأكيد الطلب والتوصيل</h3>
+            <p class="step-desc">هايتم التواصل معاك فوراً لتأكيد طلبك وتوصيله في أسرع وقت ممكن!</p>
+        </div>
+
+    </section>
+
+    <section class="promo-banner">
+        <h2>مشوارك علينا... <span>وراحتك.. عليك</span> ✨</h2>
+    </section>
+
+    <div class="back-home">
+        <a href="index.html" class="back-btn">⬅️ العودة للصفحة الرئيسية</a>
+    </div>
+
+</body>
+</html>
